@@ -1,0 +1,352 @@
+
+.plans-page {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+  background: #101010;
+  color: white;
+}
+
+/* Background video */
+.plans-bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.plans-bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* BALAJI brand */
+.plans-brand {
+  position: absolute;
+  top: 25px;
+  left: 7%;
+  z-index: 2;
+  color: #c6ff00;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-decoration: none;
+  animation: brandReveal 1s ease forwards;
+}
+
+.plans-brand span {
+  color: white;
+}
+
+/* Membership section */
+.plans-section {
+  position: relative;
+  z-index: 1;
+  padding: 110px 7% 100px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  background: transparent;
+  color: white;
+}
+
+.plans-section > .hero-label {
+  margin-bottom: 18px;
+}
+
+.plans-section h2 {
+  color: white;
+  font-size: clamp(30px, 5vw, 52px);
+  margin: 15px 0;
+}
+
+.plans-section > p:not(.hero-label) {
+  color: #ddd;
+  line-height: 1.7;
+}
+
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* Membership cards */
+.membership-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 50px;
+}
+
+.membership-card {
+  position: relative;
+  padding: 32px 26px;
+  text-align: left;
+  background: linear-gradient(
+    145deg,
+    rgba(32, 32, 32, 0.94),
+    rgba(18, 18, 18, 0.94)
+  );
+  border: 1px solid #383838;
+  border-radius: 16px;
+  overflow: hidden;
+  animation: cardEnter 0.7s ease both;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.membership-card:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.membership-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.membership-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #c6ff00;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.membership-card:hover {
+  transform: translateY(-10px);
+  border-color: #c6ff00;
+  box-shadow: 0 15px 40px rgba(198, 255, 0, 0.09);
+}
+
+.membership-card:hover::before {
+  transform: scaleX(1);
+}
+
+.membership-card h3 {
+  color: white;
+  font-size: 25px;
+  margin: 0 0 18px;
+}
+
+.membership-price {
+  color: #c6ff00;
+  font-size: 34px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.membership-card p {
+  color: #bbb;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.membership-card ul {
+  padding-left: 20px;
+  margin-top: 22px;
+  color: #ddd;
+  line-height: 2;
+}
+
+.membership-card li::marker {
+  color: #c6ff00;
+}
+
+.membership-card button {
+  width: 100%;
+  margin-top: 20px;
+  background: #c6ff00;
+  color: #101010;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.membership-card button:hover {
+  background: #ddff66;
+}
+
+.selection-message {
+  margin-top: 30px;
+  color: #c6ff00;
+  font-size: 18px;
+  font-weight: bold;
+  animation: cardEnter 0.4s ease both;
+}
+
+/* Animations */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes brandReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 800px) {
+  .membership-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plans-section {
+    padding: 100px 20px 70px;
+  }
+
+  .plans-brand {
+    left: 20px;
+    font-size: 24px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .membership-card,
+  .selection-message,
+  .plans-brand {
+    animation: none;
+  }
+
+  .plans-brand {
+    opacity: 1;
+    transform: none;
+  }
+
+  .membership-card {
+    transition: none;
+  }
+}
+.payment-qr {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  margin: 20px auto;
+  padding: 10px;
+  background: white;
+  border-radius: 12px;
+}
+
+.payment-card {
+  width: 100%;
+  max-width: 430px;
+  margin: 30px auto;
+  padding: 30px 24px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(145deg, #191919, #0d0d0d);
+  border: 1px solid #333;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+}
+
+.payment-card-header h3 {
+  margin: 16px 0 8px;
+  font-size: 27px;
+}
+
+.payment-card-header p,
+.qr-instruction {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.payment-badge {
+  display: inline-block;
+  padding: 7px 12px;
+  color: #c6ff00;
+  background: rgba(198, 255, 0, 0.09);
+  border: 1px solid rgba(198, 255, 0, 0.25);
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.qr-frame {
+  width: 240px;
+  max-width: 100%;
+  margin: 24px auto 16px;
+  padding: 12px;
+  background: white;
+  border-radius: 14px;
+  border: 2px solid #c6ff00;
+}
+
+.payment-qr {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.qr-instruction {
+  margin: 14px 0 20px;
+}
+
+.payment-submit-btn {
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #c6ff00;
+  color: #101010;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.payment-submit-btn:hover {
+  background: #dcff70;
+  transform: translateY(-2px);
+}
+
+.payment-note {
+  margin: 16px 0 0;
+  color: #999;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+  .payment-card {
+    padding: 24px 16px;
+  }
+
+  .qr-frame {
+    width: 220px;
+  }
+}

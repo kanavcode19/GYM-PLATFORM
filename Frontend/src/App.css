@@ -1,0 +1,286 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.home {
+  min-height: 100vh;
+  padding: 25px 7%;
+  background: linear-gradient(120deg, #101010, #202020);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #c6ff00;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #c6ff00;
+}
+
+button {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+}
+
+.login-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid #777;
+}
+
+.hero {
+  max-width: 850px;
+  margin-top: 130px;
+  animation: reveal 1s ease both;
+}
+
+.hero-label {
+  color: #c6ff00;
+  letter-spacing: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.1;
+  margin: 22px 0;
+}
+
+.hero h1 span {
+  color: #c6ff00;
+}
+
+.hero-description {
+  color: #bbb;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.explore-btn {
+  margin-top: 20px;
+  background: #c6ff00;
+  color: #101010;
+}
+
+.explore-btn:hover {
+  background: #ddff66;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .home {
+    padding: 20px;
+  }
+
+  .nav-links {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    margin-top: 80px;
+  }
+}
+
+.home {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.9),
+    rgba(0, 0, 0, 0.45)
+  );
+  z-index: -1;
+}
+
+.plans-section {
+  padding: 100px 0;
+  max-width: 850px;
+}
+
+.plans-section h2 {
+  font-size: clamp(30px, 5vw, 52px);
+}
+
+.plans-section p:not(.hero-label) {
+  color: #bbb;
+  line-height: 1.7;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+    transform: none;
+  }
+}
+
+
+.membership-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.membership-card {
+  padding: 28px;
+  background: rgba(20, 20, 20, 0.88);
+  border: 1px solid #393939;
+  border-radius: 14px;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.membership-card:hover {
+  transform: translateY(-8px);
+  border-color: #c6ff00;
+}
+
+.membership-card h3 {
+  font-size: 23px;
+}
+
+.membership-price {
+  color: #c6ff00;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.membership-card p {
+  color: #bbb;
+  line-height: 1.6;
+}
+
+.membership-card button {
+  width: 100%;
+  margin-top: 18px;
+  background: #c6ff00;
+  color: #101010;
+}
+
+@media (max-width: 800px) {
+  .membership-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.second-video-section {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  padding: 60px 7%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.second-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.second-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.25)
+  );
+  z-index: -1;
+}
+
+.second-video-content {
+  max-width: 700px;
+}
+
+.second-video-content h2 {
+  font-size: clamp(40px, 6vw, 76px);
+  margin: 20px 0;
+}
+
+.second-video-content h2 span {
+  color: #c6ff00;
+}
+
+.second-video-content p:not(.hero-label) {
+  color: #ddd;
+  font-size: 18px;
+  line-height: 1.6;
+}
+

@@ -1,0 +1,35 @@
+{
+  "name": "gym-plat-form",
+  "version": "1.0.0",
+  "description": "This is a gym platform where new user see gym related things.",
+  "keywords": [
+    "javascript",
+    "react",
+    "gym",
+    "platform",
+    "backend"
+  ],
+  "license": "ISC",
+  "author": "Kanav Kanav",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon -r dotenv/config --experimental-json-modules src/index.js",
+    "seed": "node -r dotenv/config src/seed.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cloudinary": "^2.11.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.10.0",
+    "multer": "^2.3.0",
+    "nodemailer": "^10.5.0"
+  }
+}

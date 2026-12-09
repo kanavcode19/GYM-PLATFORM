@@ -1,0 +1,10 @@
+
+**/node_modules/
+**/.env
+**/.env.*
+!**/.env.example
+**/dist/
+**/build/
+**/*.log
+Backend/public/temp/
+.git-sha1-backup/

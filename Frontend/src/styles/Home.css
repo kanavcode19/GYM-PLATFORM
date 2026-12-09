@@ -1,0 +1,510 @@
+
+.home {
+  width: 100%;
+  min-height: 100vh;
+  background: #101010;
+  color: white;
+  overflow-x: hidden;
+}
+
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 25px 7%;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-video,
+.second-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.video-overlay,
+.second-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.88),
+    rgba(0, 0, 0, 0.35)
+  );
+  z-index: -1;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  color: #c6ff00;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: #c6ff00;
+}
+
+button {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+}
+
+.login-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid #777;
+}
+
+.hero {
+  position: relative;
+  max-width: 850px;
+  margin-top: auto;
+  margin-bottom: auto;
+  padding: 80px 0;
+  animation: heroReveal 1s ease both;
+}
+
+.hero-label {
+  color: #c6ff00;
+  letter-spacing: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.1;
+  margin: 22px 0;
+}
+
+.hero h1 span,
+.second-video-content h2 span {
+  color: #c6ff00;
+}
+
+.hero-description {
+  color: #ddd;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.explore-btn {
+  margin-top: 20px;
+  background: #c6ff00;
+  color: #101010;
+}
+
+.explore-btn:hover {
+  background: #ddff66;
+}
+
+.second-video-section {
+  position: relative;
+  isolation: isolate;
+  min-height: 80vh;
+  padding: 60px 7%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.second-video-content {
+  max-width: 700px;
+}
+
+.second-video-content h2 {
+  font-size: clamp(40px, 6vw, 76px);
+  margin: 20px 0;
+}
+
+.second-video-content p:not(.hero-label) {
+  color: #ddd;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.site-footer {
+  padding: 45px 20px;
+  text-align: center;
+  background: #080808;
+  border-top: 1px solid #333;
+}
+
+.site-footer p {
+  margin-top: 12px;
+  color: #aaa;
+}
+
+.site-footer .copyright {
+  margin-top: 25px;
+  font-size: 13px;
+  color: #777;
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-section {
+    padding: 20px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .hero {
+    padding: 60px 0;
+  }
+
+  .second-video-section {
+    padding: 40px 20px;
+  }
+}
+
+.site-footer {
+  position: relative;
+  padding: 55px 20px 30px;
+  text-align: center;
+  background: radial-gradient(ellipse at top, #202800, #080808 65%);
+  border-top: 1px solid #383838;
+}
+
+.site-footer .logo {
+  margin-bottom: 20px;
+  text-shadow: 0 0 22px rgba(198, 255, 0, 0.25);
+}
+
+.site-footer p {
+  margin-top: 12px;
+  color: #aaa;
+  letter-spacing: 0.5px;
+}
+
+.site-footer .copyright {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #292929;
+  font-size: 13px;
+  color: #777;
+}
+
+/* Navbar action buttons */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-actions .login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 6px;
+  background: #c6ff00;
+  color: #101010;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.location-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.25s ease;
+}
+
+.location-btn:hover {
+  color: #c6ff00;
+}
+
+/* About section */
+.about-section {
+  padding: 100px 7%;
+  text-align: center;
+  background: #101010;
+  color: white;
+  scroll-margin-top: 30px;
+}
+
+.about-section > .hero-label {
+  margin-bottom: 16px;
+}
+
+.about-section h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 15px 0 25px;
+}
+
+.about-section h2 span {
+  color: #c6ff00;
+}
+
+.about-description {
+  max-width: 780px;
+  margin: 0 auto;
+  color: #bbb;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 45px auto;
+}
+
+.about-card {
+  padding: 30px 24px;
+  background: linear-gradient(145deg, #202020, #141414);
+  border: 1px solid #383838;
+  border-radius: 14px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-6px);
+  border-color: #c6ff00;
+}
+
+.about-card h3 {
+  color: #c6ff00;
+  margin-bottom: 15px;
+  font-size: 21px;
+}
+
+.about-card p {
+  color: #bbb;
+  line-height: 1.8;
+}
+
+.about-location-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  background: #c6ff00;
+  color: #101010;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.25s ease;
+}
+
+.about-location-link:hover {
+  background: #ddff66;
+}
+
+@media (max-width: 800px) {
+  .about-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-actions {
+    gap: 10px;
+  }
+
+  .location-btn span {
+    display: none;
+  }
+
+  .nav-actions .login-btn {
+    padding: 9px 14px;
+  }
+
+  .about-section {
+    padding: 75px 20px;
+  }
+}
+
+/* Gym statistics */
+.gym-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 45px auto 75px;
+}
+
+.gym-stat {
+  padding: 25px 15px;
+  background: #1b1b1b;
+  border: 1px solid #383838;
+  border-radius: 12px;
+}
+
+.gym-stat h3 {
+  color: #c6ff00;
+  font-size: clamp(24px, 3vw, 34px);
+  margin-bottom: 8px;
+}
+
+.gym-stat p {
+  color: #bbb;
+}
+
+/* Facilities */
+.gym-facilities {
+  max-width: 1100px;
+  margin: 0 auto 75px;
+}
+
+.gym-facilities > h2,
+.gym-contact > h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 15px 0 30px;
+}
+
+.gym-facilities h2 span,
+.gym-contact h2 span {
+  color: #c6ff00;
+}
+
+.gym-facilities .about-highlights {
+  margin: 35px auto 0;
+}
+
+.gym-facilities .about-card {
+  text-align: left;
+  height: 100%;
+}
+
+.gym-facilities .about-card h3 {
+  line-height: 1.5;
+}
+
+/* Contact details */
+.gym-contact {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.contact-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  text-align: left;
+  margin-top: 35px;
+}
+
+.contact-item {
+  padding: 28px 22px;
+  background: #1b1b1b;
+  border: 1px solid #383838;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.contact-item h3 {
+  color: #c6ff00;
+  margin-bottom: 18px;
+  font-size: 19px;
+}
+
+.contact-item p {
+  color: #ccc;
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+
+.contact-item a {
+  color: #c6ff00;
+  text-decoration: none;
+  line-height: 1.8;
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+}
+
+.contact-item .closed-day {
+  color: #ff9b9b;
+  font-weight: 600;
+}
+
+.contact-item .about-location-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #c6ff00;
+  color: #101010;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.contact-item .about-location-link:hover {
+  background: #ddff66;
+  text-decoration: none;
+}
+
+/* Responsive layout */
+@media (max-width: 800px) {
+  .gym-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .gym-stats {
+    gap: 12px;
+  }
+
+  .gym-stat {
+    padding: 20px 10px;
+  }
+
+  .contact-item {
+    padding: 22px 18px;
+  }
+}
